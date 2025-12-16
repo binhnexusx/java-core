@@ -104,5 +104,20 @@ public class EmployeeManagement {
 		account3.groups = groups_Account1;
 
 		System.out.println(account1.toString());
+
+		printAccountDepartment(account2);
+	}
+
+	public static void printAccountDepartment(Account account) {
+		if (account == null) {
+			System.out.println(" Không tồn tại account này");
+			return;
+
+		}
+		if (account.department == null) {
+			System.out.println("Account " + account.userName + " không nằm trong phòng ban nào");
+		} else {
+			System.out.println("Phòng ban của nhân viên " + account.fullName + " là " + account.department);
+		}
 	}
 }
