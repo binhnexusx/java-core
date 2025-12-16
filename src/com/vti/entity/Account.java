@@ -1,13 +1,23 @@
 package com.vti.entity;
 
+import java.time.LocalDate;
+import java.util.Arrays;
+
 public class Account {
-	private int accountId;
-	private String email;
-	private String username;
-	private String fullName;
+	public int id;
+	public String email;
+	public String userName;
+	public String fullName;
+	public Department department;
+	public Position position;
+	public LocalDate CreateDate;
 
-	private Department department;
-	private Position position;
+	public Group[] groups; // mảng các group
 
-	private String createDate;
+	@Override
+	public String toString() {
+		return "Account [id=" + id + ", email=" + email + ", userName=" + userName + ", fullName=" + fullName
+				+ ", department=" + department + ", position=" + position + ", CreateDate=" + CreateDate + ", groups="
+				+ Arrays.toString(groups) + "]";
+	}
 }

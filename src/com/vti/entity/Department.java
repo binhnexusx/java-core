@@ -1,6 +1,14 @@
 package com.vti.entity;
 
 public class Department {
-	private int departmentId;
-	private String departmentName;
+	public int id;
+	public String name;
+
+	@Override
+	public String toString() {
+		return "Department [id=" + id + ", name=" + name + "]";
+	}
+
+// Alt + Shift + S
+
 }
