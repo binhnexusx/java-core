@@ -98,16 +98,18 @@ public class EmployeeManagement {
 		account1.groups = groups_Account1;
 
 		Group[] groups_Account2 = { group1, group2, group3 };
-		account2.groups = groups_Account1;
+		account2.groups = groups_Account2;
 
 		Group[] groups_Account3 = { group2 };
-		account3.groups = groups_Account1;
+		account3.groups = groups_Account3;
 
 		System.out.println(account1.toString());
 
 		printAccountDepartment(account2);
+		hasAnyGroup(account3);
 	}
 
+	// tìm hiểu sao nó đổ vào cái func này như nào.
 	public static void printAccountDepartment(Account account) {
 		if (account == null) {
 			System.out.println(" Không tồn tại account này");
@@ -118,6 +120,35 @@ public class EmployeeManagement {
 			System.out.println("Account " + account.userName + " không nằm trong phòng ban nào");
 		} else {
 			System.out.println("Phòng ban của nhân viên " + account.fullName + " là " + account.department);
+		}
+	}
+
+	public static void hasAnyGroup(Account account) {
+		if (account == null) {
+			System.out.println("Không tồn tại account này");
+			return;
+		}
+
+		if (account.groups == null || account.groups.length == 0) {
+			System.out.println("Nhân viên này chưa tham gia group nào, trừ lương");
+			return;
+		}
+
+		int groupCount = account.groups.length;
+
+		if (groupCount == 1 || groupCount == 2) {
+			System.out.print("Group của nhân viên này là: ");
+			for (int i = 0; i < account.groups.length; i++) {
+				System.out.print(account.groups[i].name);
+				if (i < groupCount - 1) {
+					System.out.print(", ");
+				}
+			}
+			System.out.println();
+		} else if (groupCount == 3) {
+			System.out.println("Nhân viên này là người quan trọng, tham gia nhiều group");
+		} else {
+			System.out.println("Nhân viên này là người hóng chuyện, tham gia tất cả các group");
 		}
 	}
 }
